@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year, Riya</title>
+  <meta name="description" content="A professional New Year wish for Riya with wise, uplifting advice." />
+  <style>
+    :root{
+      --bg1:#070A12;
+      --bg2:#0B1230;
+      --card:#0f1a3a80;
+      --border:#ffffff14;
+      --text:#eaf0ff;
+      --muted:#c6d1ffcc;
+      --accent:#7aa7ff;
+      --accent2:#7dffcd;
+      --shadow: 0 24px 60px rgba(0,0,0,.45);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(900px 500px at 10% 10%, rgba(122,167,255,.18), transparent 55%),
+        radial-gradient(800px 520px at 90% 25%, rgba(125,255,205,.12), transparent 55%),
+        radial-gradient(700px 520px at 50% 90%, rgba(255,255,255,.06), transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    /* Subtle animated stars */
+    .stars, .stars:before, .stars:after{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,.55) 40%, transparent 45%),
+        radial-gradient(1px 1px at 140px 220px, rgba(255,255,255,.35) 40%, transparent 45%),
+        radial-gradient(1.5px 1.5px at 420px 120px, rgba(255,255,255,.4) 40%, transparent 45%),
+        radial-gradient(1px 1px at 720px 380px, rgba(255,255,255,.32) 40%, transparent 45%),
+        radial-gradient(1.5px 1.5px at 980px 260px, rgba(255,255,255,.28) 40%, transparent 45%);
+      background-size: 1100px 600px;
+      opacity:.35;
+      pointer-events:none;
+      animation: drift 24s linear infinite;
+    }
+    .stars:before{ opacity:.22; animation-duration: 38s; filter: blur(.4px); }
+    .stars:after{ opacity:.18; animation-duration: 52s; filter: blur(.6px); }
+
+    @keyframes drift{
+      from { transform: translateY(0); }
+      to   { transform: translateY(80px); }
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 48px 18px;
+      position:relative;
+    }
+
+    .card{
+      width:min(980px, 100%);
+      border:1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      border-radius: 22px;
+      overflow:hidden;
+      position:relative;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 18px 22px;
+      border-bottom:1px solid var(--border);
+      background: linear-gradient(90deg, rgba(122,167,255,.10), rgba(125,255,205,.06));
+    }
+
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      letter-spacing:.2px;
+      font-weight:600;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 12px;
+      border:1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(0,0,0,.12);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, var(--accent2), var(--accent));
+      box-shadow: 0 0 18px rgba(122,167,255,.35);
+    }
+
+    .content{
+      padding: 34px 24px 26px;
+      display:grid;
+      grid-template-columns: 1.25fr .9fr;
+      gap: 22px;
+    }
+
+    @media (max-width: 860px){
+      .content{ grid-template-columns: 1fr; }
+    }
+
+    h1{
+      margin: 0 0 10px;
+      font-size: clamp(32px, 4vw, 46px);
+      line-height: 1.1;
+      letter-spacing: -0.6px;
+    }
+
+    .glow{
+      background: linear-gradient(90deg, var(--text), rgba(122,167,255,.95), rgba(125,255,205,.95));
+      -webkit-background-clip: text;
+      background-clip:text;
+      color: transparent;
+    }
+
+    .subtitle{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .quote{
+      border:1px solid var(--border);
+      border-left: 4px solid rgba(122,167,255,.55);
+      background: rgba(0,0,0,.10);
+      border-radius: 16px;
+      padding: 16px 16px;
+      color: rgba(234,240,255,.92);
+      line-height: 1.7;
+      margin: 18px 0 18px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 560px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .tile{
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.10);
+      border-radius: 16px;
+      padding: 14px 14px;
+      min-height: 104px;
+    }
+    .tile h3{
+      margin:0 0 6px;
+      font-size: 15px;
+      letter-spacing:.2px;
+    }
+    .tile p{
+      margin:0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .side{
+      border:1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(0,0,0,.10);
+      padding: 18px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .side:before{
+      content:"";
+      position:absolute;
+      width: 260px; height: 260px;
+      right:-110px; top:-120px;
+      background: radial-gradient(circle at 30% 30%, rgba(125,255,205,.22), transparent 60%),
+                  radial-gradient(circle at 60% 60%, rgba(122,167,255,.20), transparent 60%);
+      filter: blur(1px);
+      pointer-events:none;
+    }
+
+    .dateRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom: 10px;
+    }
+
+    .year{
+      font-size: 14px;
+      color: var(--muted);
+      border:1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.10);
+      white-space:nowrap;
+    }
+
+    .list{
+      margin: 12px 0 0;
+      padding: 0;
+      list-style:none;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .li{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding: 10px 10px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+    .icon{
+      flex:0 0 auto;
+      width: 30px; height: 30px;
+      border-radius: 12px;
+      display:grid;
+      place-items:center;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.12);
+      box-shadow: 0 10px 24px rgba(0,0,0,.25);
+      margin-top: 1px;
+    }
+    .li b{ display:block; font-size:14px; margin-bottom:2px; }
+    .li span{ display:block; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+    .actions{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      margin-top: 16px;
+    }
+
+    button{
+      appearance:none;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      font-weight: 600;
+      letter-spacing: .2px;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+    button:hover{
+      transform: translateY(-1px);
+      border-color: rgba(122,167,255,.35);
+      background: rgba(122,167,255,.10);
+    }
+    button.secondary:hover{
+      border-color: rgba(125,255,205,.35);
+      background: rgba(125,255,205,.08);
+    }
+
+    .footer{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      padding: 16px 22px;
+      border-top:1px solid var(--border);
+      color: rgba(198,209,255,.8);
+      font-size: 13px;
+      flex-wrap:wrap;
+    }
+
+    .smallmuted{ color: rgba(198,209,255,.72); }
+
+    /* Toast */
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      padding: 12px 14px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(15,26,58,.88);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      color: var(--text);
+      font-size: 13px;
+      opacity: 0;
+      pointer-events:none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.show{
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section class="card" role="region" aria-label="New Year Greeting Card">
+      <header class="topbar">
+        <div class="brand">
+          <span class="dot" aria-hidden="true"></span>
+          <div>
+            <div style="font-size:14px;">New Year Message</div>
+            <div class="smallmuted" style="font-size:12px;">Professional • Warm • Wise</div>
+          </div>
+        </div>
+        <div class="badge" id="liveClock" title="Local time">—</div>
+      </header>
+
+      <div class="content">
+        <div>
+          <h1><span class="glow">Happy New Year, Riya</span> ✨</h1>
+          <p class="subtitle">
+            May this year bring you calm confidence, meaningful progress, and the kind of happiness
+            that grows quietly—through good habits, kind choices, and clear priorities.
+          </p>
+
+          <div class="quote" id="quoteBox">
+            “Choose what matters, then give it your best with a peaceful mind.”
+          </div>
+
+          <div class="grid">
+            <div class="tile">
+              <h3>Focus</h3>
+              <p>Protect your attention. Do fewer things—do them deeply.</p>
+            </div>
+            <div class="tile">
+              <h3>Health</h3>
+              <p>Small routines beat big promises: sleep, water, movement, sunlight.</p>
+            </div>
+            <div class="tile">
+              <h3>Growth</h3>
+              <p>Learn consistently. Even 20 minutes a day compounds beautifully.</p>
+            </div>
+            <div class="tile">
+              <h3>Peace</h3>
+              <p>Say no with grace. Keep your circle honest and kind.</p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="copyBtn" title="Copy message to clipboard">Copy Wish</button>
+            <button class="secondary" id="newQuoteBtn" title="Change the wise line">New Wise Line</button>
+          </div>
+        </div>
+
+        <aside class="side" aria-label="Practical New Year Advice">
+          <div class="dateRow">
+            <div style="font-weight:700; letter-spacing:.2px;">A simple plan for the year</div>
+            <div class="year" id="yearChip">Year</div>
+          </div>
+
+          <ul class="list">
+            <li class="li">
+              <div class="icon">🎯</div>
+              <div>
+                <b>1 clear goal</b>
+                <span>Pick one priority that will make everything else easier.</span>
+              </div>
+            </li>
+            <li class="li">
+              <div class="icon">📅</div>
+              <div>
+                <b>Weekly review</b>
+                <span>Every week: reflect, adjust, and restart without guilt.</span>
+              </div>
+            </li>
+            <li class="li">
+              <div class="icon">🧠</div>
+              <div>
+                <b>Protect your mind</b>
+                <span>Less comparison, more creation. Quiet time is strength.</span>
+              </div>
+            </li>
+            <li class="li">
+              <div class="icon">🤝</div>
+              <div>
+                <b>Choose good people</b>
+                <span>Relationships are your greatest investment—keep them warm.</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="actions" style="margin-top:14px;">
+            <button class="secondary" id="downloadBtn" title="Save as an image using browser print">Print / Save PDF</button>
+          </div>
+
+          <p class="smallmuted" style="margin: 12px 2px 0; line-height:1.6;">
+            Tip: Use <b>Print → Save as PDF</b> to keep this message forever.
+          </p>
+        </aside>
+      </div>
+
+      <footer class="footer">
+        <div>Made with care for <b>Riya</b> — may your year be bright and balanced.</div>
+        <div class="smallmuted">“Consistency is a quiet superpower.”</div>
+      </footer>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const quotes = [
+      "Choose what matters, then give it your best with a peaceful mind.",
+      "Let your habits carry you on days your motivation doesn’t.",
+      "Be kind to yourself—growth is rarely loud, but it is real.",
+      "Measure progress by integrity, not by speed.",
+      "Protect your peace. Not everything deserves your energy.",
+      "Do the next right thing—often, that is the whole secret.",
+      "Discipline builds freedom. Small steps build strong futures.",
+      "A calm mind and a clear plan can move mountains—quietly."
+    ];
+
+    const quoteBox = document.getElementById("quoteBox");
+    const newQuoteBtn = document.getElementById("newQuoteBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const toast = document.getElementById("toast");
+    const liveClock = document.getElementById("liveClock");
+    const yearChip = document.getElementById("yearChip");
+    const downloadBtn = document.getElementById("downloadBtn");
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 1600);
+    }
+
+    function pickQuote(){
+      const q = quotes[Math.floor(Math.random() * quotes.length)];
+      quoteBox.textContent = "“" + q + "”";
+    }
+
+    newQuoteBtn.addEventListener("click", () => {
+      pickQuote();
+      showToast("New wise line updated ✨");
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      const message =
+`Happy New Year, Riya ✨
+
+May this year bring you calm confidence, meaningful progress, and happiness that grows quietly—through good habits, kind choices, and clear priorities.
+
+${quoteBox.textContent.replace(/[“”]/g,"")}
+
+Wishing you a bright and balanced year.`;
+      try{
+        await navigator.clipboard.writeText(message);
+        showToast("Wish copied to clipboard ✅");
+      }catch(e){
+        showToast("Copy blocked — select and copy manually.");
+      }
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      window.print();
+    });
+
+    function updateClock(){
+      const now = new Date();
+      const options = { weekday:"short", month:"short", day:"2-digit", hour:"2-digit", minute:"2-digit" };
+      liveClock.textContent = now.toLocaleString(undefined, options);
+      yearChip.textContent = "Year " + now.getFullYear();
+    }
+
+    // init
+    pickQuote();
+    updateClock();
+    setInterval(updateClock, 30 * 1000);
+  </script>
+</body>
+</html>
